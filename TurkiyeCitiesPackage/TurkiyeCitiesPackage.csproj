@@ -1,0 +1,47 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Authors>Ahmet Gündüz</Authors>
+    <Company>Ahmet Gündüz</Company>
+    <Product>TurkiyeCitiesPackage</Product>
+    <Description>Bu paket, Türkiye' deki illerin ve ilçelerinin bulunduğu modeller, servis ve json dosyasından oluşmaktadır. 
+Buradaki amaç; Kullanıcı , bilgilerini düzenlemek istediğinde adres kısmındaki illerden birini seçip, o ilin ilçesinden herhangi birini seçebileceği bir pakettir.
+Nasıl kullanılacağına dair bilgiler README dosyasında mevcuttur.</Description>
+    <Copyright>Copyright 2024</Copyright>
+    <PackageIcon>Document-icon.png</PackageIcon>
+    <RepositoryUrl>https://github.com/ahmetmanco/TurkiyeCitiesPackage/compare/master?expand=1</RepositoryUrl>
+    <RepositoryType>Git</RepositoryType>
+    <NeutralLanguage>tr</NeutralLanguage>
+    <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+    <Version>1.0.5</Version>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <Title>Türkiye Sehir ve ilçeleri</Title>
+    <PackageTags>Turkiye Cities District Şehir il ilçe </PackageTags>
+    <AssemblyVersion>1.0.5</AssemblyVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\Document-icon.png">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Cities.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="README.md">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+  </ItemGroup>
+
+</Project>
