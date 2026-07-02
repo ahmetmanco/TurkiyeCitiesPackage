@@ -4,14 +4,12 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace TurkiyeCitiesPackage
+namespace TurkiyeCitiesPackage;
+
+public class District
 {
-    public class District
-    {
-        public int Id { get; set; }
-
-        public string Name { get; set; }
-
-        public int CityId { get; set; }
-    }
+    public int Id { get; set; }
+    public string Name { get; set; }
+    public int CityId { get; set; }
+    public List<Neighborhood> Neighborhoods { get; set; }
 }
