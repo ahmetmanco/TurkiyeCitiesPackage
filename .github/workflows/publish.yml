@@ -13,10 +13,14 @@ jobs:
 
     permissions:
       id-token: write  # Trusted Publisher için gerekli
+      contents: read
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          repository: ahmetmanco/TurkiyeCitiesPackage.
+          ref: ${{ github.ref }}
 
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
