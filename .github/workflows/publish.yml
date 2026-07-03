@@ -19,7 +19,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          repository: ahmetmanco/TurkiyeCitiesPackage.
+          # NOT: Depo adının sonundaki noktayı (.) kaldırdık
+          repository: ahmetmanco/TurkiyeCitiesPackage
           ref: ${{ github.ref }}
 
       - name: Setup .NET
@@ -37,10 +38,17 @@ jobs:
       - name: Build
         run: dotnet build --configuration Release --no-restore
 
+      # Çıktı klasörünü bir sonraki adımla uyumlu olması için netleştirdik
       - name: Pack
-        run: dotnet pack --configuration Release --no-build --output ./nupkg
+        run: dotnet pack --configuration Release --no-build --output ./artifacts
 
+      # 1. YENİ ADIM: NuGet'e OIDC (Güvenilir Yayımlama) ile giriş yapıp geçici key alıyoruz
+      - name: NuGet login (OIDC)
+        uses: NuGet/login@v1
+        id: login
+        with:
+          user: Ahmetmanco
+
+      # 2. GÜNCELLENEN ADIM: Artık manuel secret yerine üstteki adımdan gelen geçici anahtarı kullanıyoruz
       - name: Publish to NuGet
-        env:
-          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
-        run: dotnet nuget push ./nupkg/*.nupkg --source https://api.nuget.org/v3/index.json --api-key "$NUGET_API_KEY"
+        run: dotnet nuget push ./artifacts/*.nupkg --source https://api.nuget.org/v3/index.json --api-key ${{ steps.login.outputs.NUGET_API_KEY }}
