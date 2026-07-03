@@ -3,8 +3,8 @@ name: Publish NuGet Package
 on:
   push:
     tags:
-      - 'v*'  # v2.0.0 gibi tag pushlandığında çalışır
-  workflow_dispatch:  # Manuel tetikleme
+      - 'v*'
+  workflow_dispatch:
 
 jobs:
   publish:
@@ -12,7 +12,7 @@ jobs:
     environment: production
 
     permissions:
-      id-token: write  # Trusted Publisher için gerekli
+      id-token: write
       contents: read
 
     steps:
@@ -26,6 +26,10 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
+          include-prerelease: true
+
+      - name: Display .NET version
+        run: dotnet --version
 
       - name: Restore dependencies
         run: dotnet restore
@@ -35,6 +39,9 @@ jobs:
 
       - name: Pack
         run: dotnet pack --configuration Release --no-build --output ./nupkg
+
+      - name: List packages
+        run: ls -la ./nupkg/
 
       - name: Publish to NuGet
         run: dotnet nuget push ./nupkg/*.nupkg --source https://api.nuget.org/v3/index.json --api-key ${{ secrets.NUGET_API_KEY }}
