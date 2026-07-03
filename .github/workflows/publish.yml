@@ -16,12 +16,10 @@ jobs:
       contents: read
 
     steps:
+      # 1. Kodları GitHub'dan çekme adımı
+      # repository satırını tamamen sildik, çünkü bu workflow zaten kendi deponuzun içinde çalışacağı için GitHub deponuzu otomatik olarak tanıyacaktır.
       - name: Checkout
         uses: actions/checkout@v4
-        with:
-          # NOT: Depo adının sonundaki noktayı (.) kaldırdık
-          repository: ahmetmanco/TurkiyeCitiesPackage
-          ref: ${{ github.ref }}
 
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
@@ -38,17 +36,17 @@ jobs:
       - name: Build
         run: dotnet build --configuration Release --no-restore
 
-      # Çıktı klasörünü bir sonraki adımla uyumlu olması için netleştirdik
+      # Projenizi paketler (Burada paketinizin ismi otomatik olarak TurkiyeCitiesPackage.1.0.0.nupkg gibi oluşacaktır)
       - name: Pack
         run: dotnet pack --configuration Release --no-build --output ./artifacts
 
-      # 1. YENİ ADIM: NuGet'e OIDC (Güvenilir Yayımlama) ile giriş yapıp geçici key alıyoruz
+      # NuGet'e OIDC (Güvenilir Yayımlama) ile giriş yapıp geçici anahtar alıyoruz
       - name: NuGet login (OIDC)
         uses: NuGet/login@v1
         id: login
         with:
           user: Ahmetmanco
 
-      # 2. GÜNCELLENEN ADIM: Artık manuel secret yerine üstteki adımdan gelen geçici anahtarı kullanıyoruz
+      # Sonu nokta ile biten paketi (TurkiyeCitiesPackage.*.nupkg) klasörden bulup NuGet'e yükler
       - name: Publish to NuGet
         run: dotnet nuget push ./artifacts/*.nupkg --source https://api.nuget.org/v3/index.json --api-key ${{ steps.login.outputs.NUGET_API_KEY }}
