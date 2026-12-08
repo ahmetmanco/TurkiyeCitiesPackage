@@ -256,7 +256,7 @@ public class AddressController : Controller
 
 ## 📧 İletişim
 
-Sorularınız veya önerileriniz için: **ahmetmanco07@gmail.com**
+Sorularınız veya önerileriniz için: **emekliogretmen13@gmail.com**
 
 ## 📜 Lisans
 
